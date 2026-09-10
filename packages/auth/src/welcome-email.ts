@@ -10,7 +10,7 @@ const HTML_ESCAPES: Record<string, string> = {
 const HTML_UNSAFE = /["&'<>]/g;
 const WHITESPACE = /\s+/;
 
-function escapeHtml(value: string) {
+export function escapeHtml(value: string) {
 	return value.replace(
 		HTML_UNSAFE,
 		(character) => HTML_ESCAPES[character] ?? character
@@ -18,7 +18,7 @@ function escapeHtml(value: string) {
 }
 
 /** Signups ask for a first name, but people paste full names into that field. */
-function firstName(name: string) {
+export function firstName(name: string) {
 	const [first] = name.trim().split(WHITESPACE);
 	return first || "there";
 }
