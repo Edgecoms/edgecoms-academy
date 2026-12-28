@@ -4,7 +4,8 @@
     "web": {
       "root": "apps/web",
       "framework": "nextjs",
-      "installCommand": "cd ../.. && bun install"
+      "installCommand": "cd ../.. && bun install",
+      "buildCommand": "cd ../.. && bun x turbo run build --filter=web"
     },
     "promptreel": {
       "root": "apps/promptreel",
