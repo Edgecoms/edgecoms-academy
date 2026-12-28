@@ -11,7 +11,17 @@
       "root": "apps/promptreel",
       "framework": "astro",
       "installCommand": "cd ../.. && bun install",
-      "outputDirectory": "dist"
+      "outputDirectory": "dist",
+      "routes": [
+        {
+          "handle": "filesystem"
+        },
+        {
+          "src": "/.*",
+          "status": 404,
+          "dest": "/404.html"
+        }
+      ]
     }
   },
   "redirects": [
