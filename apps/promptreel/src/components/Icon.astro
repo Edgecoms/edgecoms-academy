@@ -1,0 +1,30 @@
+---
+const paths = {
+  arrow: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  back: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  cross: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+  up: '<polyline points="18 15 12 9 6 15"/>',
+  menu: '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>',
+};
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+  stroke?: number;
+  class?: string;
+}
+const { name, size, stroke = 2, class: className } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  width={size}
+  height={size}
+  class={className}
+  fill="none"
+  stroke="currentColor"
+  stroke-width={stroke}
+  aria-hidden="true"
+  set:html={paths[name]}
+/>

@@ -1,0 +1,23 @@
+---
+const stats = [
+  { value: '25,000+', label: 'Active members' },
+  { value: 'Top 1%', label: 'Ranked community' },
+  { value: '10,000+', label: 'Daily interactions' },
+  { value: '#1', label: 'Largest paid AI video community' },
+];
+---
+
+<section class="proof-bar" aria-label="Community statistics">
+  <div class="container">
+    <div class="neon-border reveal">
+      <div class="proof-grid">
+        {stats.map(({ value, label }) => (
+          <div class="proof-item">
+            <div class="proof-number">{value}</div>
+            <div class="proof-label">{label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

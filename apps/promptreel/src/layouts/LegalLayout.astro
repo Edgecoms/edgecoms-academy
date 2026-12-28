@@ -1,0 +1,126 @@
+---
+// Used by the Markdown pages: privacy.md, terms.md and editorial-policy.md.
+import type { MarkdownLayoutProps } from 'astro';
+import { breadcrumbs } from '../lib/schema';
+import { absolute } from '../lib/content';
+import BaseLayout from './BaseLayout.astro';
+type Props = MarkdownLayoutProps<{
+  title: string;
+  seoTitle: string;
+  description: string;
+  lastUpdated: string;
+  noindex?: boolean;
+  wide?: boolean;
+}>;
+const { title, seoTitle, description, lastUpdated, noindex, wide } = Astro.props.frontmatter;
+const schema = noindex
+  ? []
+  : [
+      {
+        '@type': 'AboutPage',
+        name: seoTitle,
+        description,
+        url: absolute(Astro.url.pathname),
+        mainEntity: { '@type': 'Organization', name: 'Promptreel Bootcamp', url: 'https://www.tryedgegrowth.com/promptreel' },
+      },
+      breadcrumbs([
+        { name: 'Home', path: '/' },
+        { name: title, path: Astro.url.pathname },
+      ]),
+    ];
+---
+
+<BaseLayout title={seoTitle} description={description} noindex={noindex} schema={schema}>
+  <section class="legal-page">
+    <div class:list={['container', 'legal-container', { wide }]}>
+      <h1>{title}</h1>
+      <p class="legal-updated">Last updated: {lastUpdated}</p>
+      <div class="legal-content">
+        <slot />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .legal-page {
+    padding-top: 140px;
+    padding-bottom: 80px;
+  }
+  .legal-container {
+    max-width: 680px;
+  }
+  .legal-page h1 {
+    font-family: var(--sans);
+    font-size: clamp(28px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .legal-updated {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-bottom: 40px;
+  }
+  .legal-content :global(h2) {
+    font-family: var(--sans);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-top: 40px;
+    margin-bottom: 12px;
+  }
+  .legal-content :global(h3) {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  .legal-content :global(p) {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+  }
+  .legal-content :global(ul) {
+    padding-left: 24px;
+    margin-bottom: 16px;
+  }
+  .legal-content :global(li) {
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+  .legal-content :global(a) {
+    color: var(--orange);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .legal-content :global(a:hover) {
+    color: var(--orange-light);
+  }
+  .legal-content :global(.lead) {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .legal-content :global(code) {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+    background: var(--bg-alt);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .legal-container.wide {
+    max-width: 720px;
+  }
+  .wide .legal-updated {
+    margin-bottom: 32px;
+  }
+</style>

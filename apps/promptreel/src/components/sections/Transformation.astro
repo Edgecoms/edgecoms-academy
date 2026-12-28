@@ -1,0 +1,58 @@
+---
+import Icon from '../Icon.astro';
+const columns = [
+  {
+    name: 'Before',
+    icon: 'cross',
+    items: [
+      'Overwhelmed by dozens of AI video tools with no idea which to use',
+      'Your AI-generated videos look obviously fake and low quality',
+      'Spending hours on prompts that produce mediocre results',
+      'No clue how people are actually making money with AI video',
+      'Learning alone from scattered YouTube tutorials and Reddit threads',
+    ],
+  },
+  {
+    name: 'After',
+    icon: 'check',
+    items: [
+      'You know exactly which tools to use for each type of project',
+      'Creating AI videos with consistent characters and scroll-stopping quality',
+      'A prompt library and workflows that produce results in minutes, not hours',
+      'Clear paths to getting paid — freelancing, agencies, channels, UGC, templates',
+      "Surrounded by 25,000+ creators sharing what's working right now, every day",
+    ],
+  },
+] as const;
+---
+
+<section id="transformation" aria-labelledby="transformation-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="label">The Transformation</div>
+      <h2 id="transformation-heading" class="section-title">
+        Stop watching AI videos go viral.
+        <br />
+        <span class="accent">Start making them.</span>
+      </h2>
+      <p class="section-subtitle">Here's what actually changes when you join.</p>
+    </div>
+    <div class="transform-grid">
+      {columns.map(({ name, icon, items }) => (
+        <div class:list={['transform-col', name.toLowerCase(), 'reveal']}>
+          <div class="transform-header">{name}</div>
+          <ul class="transform-list">
+            {items.map((item) => (
+              <li>
+                <span class="icon">
+                  <Icon name={icon} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

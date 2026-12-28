@@ -1,0 +1,25 @@
+---
+import { ANALYTICS } from '../config';
+---
+
+{ANALYTICS.gtm && (
+  <script is:inline define:vars={{ id: ANALYTICS.gtm }}>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+    document.head.append(script);
+  </script>
+)}
+{ANALYTICS.ahrefs && (
+  <script is:inline src="https://analytics.ahrefs.com/analytics.js" data-key={ANALYTICS.ahrefs} async></script>
+)}
+{ANALYTICS.cloudflare && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: ANALYTICS.cloudflare })}
+  ></script>
+)}

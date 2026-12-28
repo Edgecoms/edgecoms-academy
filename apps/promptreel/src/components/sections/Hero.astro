@@ -1,0 +1,87 @@
+---
+import JoinButton from '../JoinButton.astro';
+// The first two videos play straight away; the rest load as they scroll into view.
+const videos = [1, 4, 3, 6, 5, 2];
+---
+
+<section class="hero" aria-label="Promptreel Bootcamp introduction">
+  <div class="container">
+    <div class="hero-content">
+      <h1>
+        Go from <span class="accent">"I've never made an AI image or video"</span> to getting paid to create them
+      </h1>
+      <div class="hero-pointer">
+        <span class="hero-pointer-text">Made by our community!</span>{' '}
+        <svg viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M8 5 C20 18, 25 40, 50 42 C75 44, 95 30, 120 22 C140 16, 160 12, 180 18"
+            stroke="url(#arrowGrad)"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            fill="none"
+          ></path>
+          <path
+            d="M172 10 L181 18 L172 25"
+            stroke="url(#arrowGrad)"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          ></path>
+          <defs>
+            <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E8622A"></stop>
+              <stop offset="100%" stop-color="#F5A623"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="hero-desc">
+        Join 25,000+ creators in the world's largest paid AI image &amp; video community. Learn to make AI images and videos that
+        actually look real. Get feedback on your work every single day. And start getting paid for a skill most people don't even
+        know exists yet.
+      </p>
+      <div class="hero-ctas">
+        <JoinButton label="Join the Bootcamp" event="Hero Join the Bootcamp" />
+      </div>
+      <p class="hero-proof">
+        <strong>25,000+ members</strong> already inside · Only <strong>$9/month</strong> or <strong>$55/year</strong>
+      </p>
+    </div>
+    <div class="hero-community-mobile">Made by our community!</div>
+    <div class="hero-showcase">
+      {videos.map((n, i) => (
+        <div class="hero-showcase-item">
+          <span class="hs-badge">AI Video</span>
+          {i < 2 ? (
+            <video
+              src={`/media/video${n}.mp4`}
+              poster={`/media/thumb${n}.webp`}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            />
+          ) : (
+            <video
+              data-src={`/media/video${n}.mp4`}
+              poster={`/media/thumb${n}.webp`}
+              muted
+              loop
+              playsinline
+              preload="none"
+              class="lazy-video"
+            />
+          )}
+        </div>
+      ))}
+    </div>
+    <p class="hero-snippet">
+      Promptreel Bootcamp is a structured 9-phase online course and community of 25,000+ creators learning AI image generation and
+      video creation. Covering tools like Kling AI, Runway, Pika, Midjourney, and DALL-E, the curriculum takes members from
+      complete beginner to monetization through freelancing, UGC content, faceless YouTube channels, and agency work. Updated
+      weekly with new tutorials and techniques.
+    </p>
+  </div>
+</section>

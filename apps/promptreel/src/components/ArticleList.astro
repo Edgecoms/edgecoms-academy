@@ -1,0 +1,26 @@
+---
+import { CATEGORIES } from '../config';
+import type { Article } from '../lib/content';
+import ArticleCard from './ArticleCard.astro';
+interface Props {
+  posts: Article[];
+  active?: string;
+}
+const { posts, active } = Astro.props;
+---
+
+<nav class="blog-categories-nav" aria-label="Filter by category">
+  <a href="/blog/" class:list={['blog-cat-filter', { active: !active }]}>
+    All
+  </a>
+  {CATEGORIES.map(({ slug, name }) => (
+    <a href={`/blog/tag/${slug}/`} class:list={['blog-cat-filter', { active: slug === active }]}>
+      {name}
+    </a>
+  ))}
+</nav>
+<div class="blog-grid">
+  {posts.map((post) => (
+    <ArticleCard post={post} />
+  ))}
+</div>

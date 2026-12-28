@@ -4,10 +4,40 @@
     "web": {
       "root": "apps/web",
       "framework": "nextjs",
-      "installCommand": "cd ../.. && bun install"
+      "installCommand": "cd ../.. && bun install",
+      "buildCommand": "cd ../.. && bun x turbo run build --filter=web"
+    },
+    "promptreel": {
+      "root": "apps/promptreel",
+      "framework": "astro",
+      "installCommand": "cd ../.. && bun install",
+      "outputDirectory": "dist",
+      "routes": [
+        {
+          "handle": "filesystem"
+        },
+        {
+          "src": "/.*",
+          "status": 404,
+          "dest": "/404.html"
+        }
+      ]
     }
   },
+  "redirects": [
+    {
+      "source": "/promptreel",
+      "destination": "/promptreel/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/promptreel/(.*)",
+      "destination": {
+        "service": "promptreel"
+      }
+    },
     {
       "source": "/(.*)",
       "destination": {

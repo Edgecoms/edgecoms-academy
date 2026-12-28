@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { ANALYTICS, SITE } from '../config';
+import { absolute } from '../lib/content';
+import { website, type Schema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  published?: Date;
+  noindex?: boolean;
+  schema?: Schema[];
+}
+const { title, description, image = SITE.logo, published, noindex = false, schema = [] } = Astro.props;
+const canonical = absolute(Astro.url.pathname);
+const ogImage = absolute(image);
+const siteSearch = {
+  ...website,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${SITE.url}/blog?q={search_term_string}` },
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+    />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content={SITE.name} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    {ANALYTICS.yandexVerification && <meta name="yandex-verification" content={ANALYTICS.yandexVerification} />}
+    {[siteSearch, ...schema].map((s) => (
+      <JsonLd schema={s} />
+    ))}
+    {ANALYTICS.enabled && <Analytics />}
+  </head>
+  <body data-support={btoa(SITE.supportEmail)}>
+    {ANALYTICS.enabled && ANALYTICS.gtm && (
+      <noscript>
+        <iframe
+          src={`https://www.googletagmanager.com/ns.html?id=${ANALYTICS.gtm}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+        ></iframe>
+      </noscript>
+    )}
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    {ANALYTICS.enabled && ANALYTICS.ga4 && <CookieBanner />}
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

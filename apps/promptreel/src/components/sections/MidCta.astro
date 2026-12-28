@@ -1,0 +1,15 @@
+---
+import JoinButton from '../JoinButton.astro';
+interface Props {
+  lead: string;
+}
+---
+
+<div class="mid-cta">
+  <div class="container">
+    <p class="mid-cta-price">
+      {Astro.props.lead} <strong>$9/month</strong>
+    </p>
+    <JoinButton event="MidCTA Join" iconSize={18} />
+  </div>
+</div>

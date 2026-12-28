@@ -1,0 +1,76 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Promptreel Bootcamp"
+  description="The page you're looking for doesn't exist or has been moved."
+  noindex
+>
+  <section class="error-page">
+    <div class="container error-container">
+      <span class="error-code">404</span>
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist or has been moved.</p>
+      <div class="error-actions">
+        <a href="/" class="btn-primary">
+          Back to homepage <Icon name="back" />
+        </a>{' '}
+        <a href="/blog/" class="btn-ghost">
+          Browse the blog
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .error-page {
+    padding-top: 160px;
+    padding-bottom: 120px;
+    text-align: center;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  .error-container {
+    max-width: 520px;
+  }
+  .error-code {
+    font-family: var(--sans);
+    font-size: clamp(80px, 15vw, 140px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    display: block;
+    margin-bottom: 16px;
+  }
+  .error-page h1 {
+    font-family: var(--sans);
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .error-page p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+  .error-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .error-actions .btn-primary :global(svg) {
+    width: 16px;
+    height: 16px;
+    order: -1;
+  }
+</style>

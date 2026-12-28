@@ -1,0 +1,171 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { getEntries } from 'astro:content';
+import ArticleLightbox from '../components/ArticleLightbox.astro';
+import AuthorByline from '../components/AuthorByline.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import JoinButton from '../components/JoinButton.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { absolute, articleUrl, formatDate, readingTime, type Article } from '../lib/content';
+import { faqPage, organization, publisher } from '../lib/schema';
+import BaseLayout from './BaseLayout.astro';
+// After BaseLayout, so these rules override global.css.
+import '../styles/blog.css';
+
+interface Props {
+  article: Article;
+  headings: MarkdownHeading[];
+}
+const { article, headings } = Astro.props;
+const {
+  title,
+  seoTitle = title,
+  description,
+  date,
+  updated,
+  category,
+  cover,
+  coverAlt,
+  aiCover,
+  tldr,
+  faqs,
+  schema,
+} = article.data;
+const related = await getEntries(article.data.related);
+const url = articleUrl(article);
+
+const posting = {
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  dateModified: (updated ?? date).toISOString(),
+  author: organization,
+  publisher,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': absolute(url) },
+  image: absolute(cover),
+};
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={description}
+  image={cover}
+  published={date}
+  schema={[posting, ...(faqs.length ? [faqPage(faqs)] : []), ...schema]}
+>
+  <a href="#article-body" class="toc-skip-link">
+    Skip to main content
+  </a>
+  <article class="blog-post" itemscope itemtype="https://schema.org/Article">
+    <div class="container blog-container-wide">
+      <header class="blog-header">
+        <Breadcrumbs
+          crumbs={[
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog/' },
+            { name: title, path: url },
+          ]}
+        />
+        <span class="blog-tag">{category}</span>
+        <h1 itemprop="headline">{title}</h1>
+        <div class="blog-meta">
+          <AuthorByline date={date} updated={updated} />
+          <span class="blog-meta-sep" aria-hidden="true">
+            &middot;
+          </span>{' '}
+          <span class="blog-reading-time">{readingTime(article.body)} min read</span>
+        </div>
+        <img src={cover} alt={coverAlt} class="blog-hero-image" loading="eager" decoding="async" fetchpriority="high" />
+        {aiCover && (
+          <p class="blog-hero-credit">
+            {' '}
+            <svg
+              viewBox="0 0 16 16"
+              width="13"
+              height="13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              aria-hidden="true"
+            >
+              <circle cx="8" cy="8" r="7"></circle>
+              <path d="M5 8.5l2 2 4-5"></path>
+            </svg>{' '}
+            <span>
+              Hero image is AI-generated. <a href="/editorial-policy/">See our AI-disclosure policy</a>.
+            </span>{' '}
+          </p>
+        )}
+      </header>
+      <div class="blog-body">
+        <div class="blog-main">
+          {tldr && (
+            <div class="blog-tldr">
+              <strong>TL;DR:</strong> {tldr}
+            </div>
+          )}
+          <div class="blog-content" id="article-body" itemprop="articleBody">
+            <slot />
+          </div>
+          <p class="blog-reviewed-by">
+            Last reviewed on{' '}
+            <time datetime={(updated ?? date).toISOString()}>{formatDate(updated ?? date)}</time> &middot;{' '}
+            <a href="/editorial-policy/" class="blog-reviewed-policy">
+              per our editorial standards
+            </a>
+            .
+          </p>
+        </div>
+        <TableOfContents headings={headings} variant="sidebar" />
+      </div>
+      {faqs.length > 0 && (
+        <section class="blog-faq" aria-labelledby="blog-faq-heading">
+          <h2 id="blog-faq-heading">Frequently Asked Questions</h2>
+          <div class="blog-faq-list">
+            {faqs.map(({ question, answer }) => (
+              <details class="blog-faq-item">
+                <summary class="blog-faq-q">{question}</summary>
+                <div class="blog-faq-a">{answer}</div>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+      <footer class="blog-footer">
+        {related.length > 0 && (
+          <section class="related-articles" aria-label="Related articles">
+            <h2>Related Articles</h2>
+            <div class="related-grid">
+              {related.map((post) => (
+                <a href={articleUrl(post)} class="related-card">
+                  <img src={post.data.cover} alt={post.data.coverAlt} loading="lazy" decoding="async" />
+                  <div class="related-card-body">
+                    <h3>{post.data.title}</h3>
+                    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        <section class="blog-cta" aria-label="Join the community">
+          <div class="blog-cta-inner">
+            <h2>Ready to start creating AI videos?</h2>
+            <p>Join 25,000+ creators in the world's largest paid AI image &amp; video community.</p>
+            <JoinButton event="Blog Post CTA Join" />
+          </div>
+        </section>
+      </footer>
+    </div>
+  </article>
+  <TableOfContents headings={headings} variant="drawer" />
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <Icon name="up" stroke={2.5} />
+  </button>
+  <ArticleLightbox />
+</BaseLayout>
+<script>
+  import '../scripts/article';
+</script>

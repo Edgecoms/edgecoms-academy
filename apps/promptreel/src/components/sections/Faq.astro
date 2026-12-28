@@ -1,0 +1,45 @@
+---
+import { faqs } from '../../data/faqs';
+import Icon from '../Icon.astro';
+---
+
+<section id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <div class="label" style="justify-content:center">
+        Frequently Asked Questions
+      </div>
+      <h2 id="faq-heading" class="section-title">
+        Got questions? <span class="accent">Here you go.</span>
+      </h2>
+    </div>
+    <div class="faq-list">
+      {faqs.map(({ question, answer }, i) => (
+        <div class="faq-item reveal">
+          <button class="faq-question" aria-expanded="false" aria-controls={`faq-${i}`}>
+            {question}
+            <span class="faq-icon">
+              <Icon name="plus" size={14} />
+            </span>
+          </button>
+          <div class="faq-answer" id={`faq-${i}`}>
+            <div class="faq-answer-inner">{answer}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const buttons = document.querySelectorAll('.faq-question');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      buttons.forEach((b) => {
+        const active = b === button && open;
+        b.setAttribute('aria-expanded', String(active));
+        b.parentElement!.classList.toggle('open', active);
+      });
+    }),
+  );
+</script>

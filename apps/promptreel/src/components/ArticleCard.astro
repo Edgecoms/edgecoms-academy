@@ -1,0 +1,23 @@
+---
+import { articleUrl, formatDate, type Article } from '../lib/content';
+interface Props {
+  post: Article;
+}
+const { post } = Astro.props;
+const { title, description, category, cover, coverAlt, date, updated } = post.data;
+---
+
+<article class="article-card">
+  <a href={articleUrl(post)} class="article-card-link">
+    <img src={cover} alt={coverAlt} class="article-card-image" width="800" height="450" loading="lazy" decoding="async" />
+    <div class="article-card-body">
+      <span class="article-card-tag">{category}</span>
+      <h2 class="article-card-title">{title}</h2>
+      <p class="article-card-desc">{description}</p>
+      <div class="article-card-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {updated && <span class="article-card-updated">Updated {formatDate(updated)}</span>}
+      </div>
+    </div>
+  </a>
+</article>

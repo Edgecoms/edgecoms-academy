@@ -1,0 +1,66 @@
+---
+import { BASE, NAV, SITE } from '../config';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname.slice(BASE.length).replace(/^\/guides\//, '/blog/');
+const current = NAV.find(({ href }) => path.startsWith(href))?.href;
+---
+
+<header>
+  <nav id="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label={`${SITE.name} - Home`}>
+        <img src={SITE.logo} alt={SITE.name} class="nav-logo-img" width="40" height="40" />
+      </a>
+      <ul class="nav-links">
+        {NAV.map(({ href, label }) => (
+          <li>
+            <a href={href} aria-current={href === current ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="#" data-support-email="keep" data-ga-event="support_click" data-ga-label="Nav Support">
+            Support
+          </a>
+        </li>
+        <li>
+          <a
+            href={SITE.joinUrl}
+            class="nav-cta"
+            target="_blank"
+            rel="noopener"
+            data-ga-event="join_click"
+            data-ga-label="Nav Join Now"
+          >
+            Join Now
+          </a>
+        </li>
+      </ul>
+      <button class="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <Icon name="menu" stroke={1.5} />
+      </button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    {NAV.map(({ href, label }) => (
+      <a href={href}>{label}</a>
+    ))}
+    <a href="#" data-support-email="keep" data-ga-event="support_click" data-ga-label="Mobile Nav Support">
+      Support
+    </a>
+    <a href={SITE.joinUrl} target="_blank" rel="noopener" data-ga-event="join_click" data-ga-label="Mobile Nav Join Now">
+      Join Now
+    </a>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector('.mobile-toggle')!;
+  const menu = document.querySelector('.mobile-nav')!;
+  const setOpen = (open: boolean) => {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+</script>

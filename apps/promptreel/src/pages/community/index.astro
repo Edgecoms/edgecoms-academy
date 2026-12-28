@@ -1,0 +1,40 @@
+---
+import Community from '../../components/sections/Community.astro';
+import OpportunityHub from '../../components/sections/OpportunityHub.astro';
+import PageIntro from '../../components/sections/PageIntro.astro';
+import ProofBar from '../../components/sections/ProofBar.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { absolute } from '../../lib/content';
+import { breadcrumbs, organization, website } from '../../lib/schema';
+const path = '/community/';
+const schema = [
+  {
+    '@type': 'WebPage',
+    name: 'Promptreel Bootcamp Community',
+    description:
+      "The world's largest paid AI image and video community: 25,000+ creators, 20,000+ daily interactions, ranked in the top 1% of communities on its platform.",
+    url: absolute(path),
+    isPartOf: website,
+    about: organization,
+  },
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Community', path },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Promptreel Bootcamp Community — 25,000+ Creators"
+  description="Inside the world's largest paid AI image and video community: 25,000+ creators, daily feedback, and an Opportunity Hub for paid work."
+  schema={schema}
+>
+  <PageIntro eyebrow="Community" title="The world's largest paid AI image and video community">
+    Promptreel Bootcamp runs on a clean platform built for learning communities, with no ads and no algorithm burying
+    your posts. With 25,000+ creators, 20,000+ daily interactions, and a Q1 2026 win in its platform's community competition, it is the single largest paid AI
+    video and image community in the world.
+  </PageIntro>
+  <ProofBar />
+  <Community />
+  <OpportunityHub />
+</BaseLayout>

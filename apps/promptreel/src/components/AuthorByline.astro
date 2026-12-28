@@ -1,0 +1,71 @@
+---
+import { SITE } from '../config';
+import { formatDate } from '../lib/content';
+interface Props {
+  date: Date;
+  updated?: Date;
+}
+const { date, updated } = Astro.props;
+---
+
+<div class="author-byline author-byline--full">
+  <span class="author-byline-avatar">
+    <img src="/android-chrome-192x192.png" alt="" width="40" height="40" class="author-byline-img" />
+  </span>
+  <div class="author-byline-meta">
+    <span class="author-byline-name">{SITE.name}</span>
+    <span class="author-byline-dates">
+      <time datetime={date.toISOString()} itemprop="datePublished">
+        {formatDate(date)}
+      </time>
+      {updated && (
+        <>
+          <span aria-hidden="true"> · </span>
+          <time datetime={updated.toISOString()} itemprop="dateModified" class="author-byline-updated">
+            Updated {formatDate(updated)}
+          </time>
+        </>
+      )}
+    </span>
+  </div>
+</div>
+<style>
+  .author-byline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  .author-byline-avatar {
+    flex-shrink: 0;
+    line-height: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .author-byline-img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    display: block;
+  }
+  .author-byline-name {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .author-byline-dates {
+    display: block;
+    font-size: 13px;
+    color: var(--text-tertiary);
+    margin-top: 2px;
+  }
+  .author-byline-updated {
+    font-style: normal;
+  }
+  @media (max-width: 640px) {
+    .author-byline-avatar {
+      display: none;
+    }
+  }
+</style>

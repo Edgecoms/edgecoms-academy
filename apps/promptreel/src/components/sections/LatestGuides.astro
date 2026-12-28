@@ -1,0 +1,40 @@
+---
+import { articleUrl, formatDate, getPosts } from '../../lib/content';
+import Icon from '../Icon.astro';
+const posts = (await getPosts()).slice(0, 3);
+---
+
+<section class="latest-guides" aria-labelledby="latest-guides-heading">
+  <div class="container">
+    <div class="label">From the Blog</div>
+    <h2 id="latest-guides-heading" class="section-title">
+      Latest <span class="accent">Guides &amp; Tutorials</span>
+    </h2>
+    <p class="section-subtitle">Free resources from the Promptreel Bootcamp community.</p>
+    <div class="guides-list">
+      {posts.map((post) => (
+        <a href={articleUrl(post)} class="guide-row">
+          <img src={post.data.cover} alt={post.data.coverAlt} class="guide-row-thumb" loading="lazy" decoding="async" />
+          <div class="guide-row-body">
+            <div class="guide-row-tags">
+              <span class="guide-row-tag">{post.data.category}</span>
+            </div>
+            <h3 class="guide-row-title">{post.data.title}</h3>
+            <p class="guide-row-desc">{post.data.description}</p>
+            <time class="guide-row-date" datetime={post.data.date.toISOString()}>
+              {formatDate(post.data.date)}
+            </time>
+          </div>
+          <span class="guide-row-arrow" aria-hidden="true">
+            <Icon name="arrow" />
+          </span>
+        </a>
+      ))}
+    </div>
+    <div style="text-align: center; margin-top: 32px;">
+      <a href="/blog/" class="btn-ghost">
+        View all articles <Icon name="arrow" />
+      </a>
+    </div>
+  </div>
+</section>

@@ -94,6 +94,7 @@ If you want to add app-specific blocks instead of shared primitives, run the sha
 
 - Target: web
 - Config: `vercel.json`
+- Project settings: leave Root Directory empty and set Framework Preset to Services, or Vercel ignores `vercel.json`
 - Link the project first: bun run deploy:setup
 - Local Vercel dev: bun run dev:vercel
 - Sync preview env: bun run env:preview
@@ -115,7 +116,8 @@ For more details, see the guide on [Deploying to Vercel](https://www.better-t-st
 ```
 edgecoms-academy/
 ├── apps/
-│   └── web/         # Next.js application
+│   ├── web/         # Next.js application, serves /academy
+│   └── promptreel/  # Astro site, serves /promptreel
 ├── packages/
 │   ├── ui/          # Shared shadcn/ui components, design tokens
 │   ├── auth/        # Better Auth config, email transport, templates
@@ -129,6 +131,7 @@ edgecoms-academy/
 - `bun run dev`: Start all applications in development mode
 - `bun run build`: Build all applications
 - `bun run dev:web`: Start only the web application
+- `bun run dev:promptreel`: Start only the Promptreel site at http://localhost:4321/promptreel/
 - `bun run check-types`: Check TypeScript types across all apps
 - `bun run db:start`: Start Postgres and Mailpit
 - `bun run db:stop`: Stop them

@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/testimonials/*.webp', { eager: true });
+const shots = Object.entries(images)
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+  .map(([, image]) => image.default);
+---
+
+<section class="testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="label">What Members Are Saying</div>
+      <h2 id="testimonials-heading" class="section-title">
+        Don't take our <span class="accent">word</span> for it
+      </h2>
+    </div>
+    <div class="testimonial-screenshots reveal">
+      {shots.map((shot, i) => (
+        <div class="ts-item">
+          <Image src={shot} alt={`Member testimonial ${i + 1}`} width={400} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
