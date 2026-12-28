@@ -94,6 +94,7 @@ If you want to add app-specific blocks instead of shared primitives, run the sha
 
 - Target: web
 - Config: `vercel.json`
+- Project settings: leave Root Directory empty and set Framework Preset to Services, or Vercel ignores `vercel.json`
 - Link the project first: bun run deploy:setup
 - Local Vercel dev: bun run dev:vercel
 - Sync preview env: bun run env:preview
