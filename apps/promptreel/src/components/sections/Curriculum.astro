@@ -1,0 +1,65 @@
+---
+const phases = [
+  {
+    title: 'Initiate',
+    text: "This is where you learn how to navigate the course & community, and what sort of tools you'll be using. You'll build the foundations that make every advanced skill later feel simple and structured.",
+  },
+  {
+    title: 'AI Images',
+    text: "Master high-level prompting, composition, lighting, and editing to create ultra-realistic, scroll-stopping images. By the end, you'll be generating professional-grade visuals that look like real photography or studio shoots.",
+  },
+  {
+    title: 'AI Videos',
+    text: "Turn static images into cinematic, hyper-real video with motion, camera control, and realism. You'll learn how to create content that feels indistinguishable from real-world footage.",
+  },
+  {
+    title: 'Sound Effects & Editing',
+    text: 'Bring your videos to life with immersive sound design, voice, music, and professional editing techniques. This is where your projects stop looking like AI experiments and start feeling like real productions.',
+  },
+  {
+    title: 'Character Consistency',
+    text: 'Learn how to lock in faces, outfits, environments, and styles so your characters stay consistent across images and video. This is the key to building influencers, brands, and story-driven content that people trust.',
+  },
+  {
+    title: 'AI Video Ads',
+    text: "Create AI influencers, UGC-style ads, and product campaigns that brands will actually pay for. You'll learn how to structure ads for attention, conversions, and real-world monetisation.",
+  },
+  {
+    title: 'Social Media AI Content',
+    text: "Design content specifically engineered to perform on platforms like TikTok, Instagram, and YouTube. You'll learn how to package AI creations into viral formats that grow audiences fast and the algorithm hacks to dominate social media.",
+  },
+  {
+    title: 'AI Filmmaking',
+    text: 'Step into cinematic storytelling with longer-form scenes, dialogue, world-building, and emotional pacing. This is where you move from content creator to AI director.',
+  },
+  {
+    title: 'Cloning & Automation',
+    text: "Clone your face, voice, and personality and build systems that create content for you at scale. You'll learn how to automate production, scale output, and turn AI into a 24/7 digital asset.",
+  },
+];
+---
+
+<section id="curriculum" class="dark-section" aria-labelledby="curriculum-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="label">What You'll Learn</div>
+      <h2 id="curriculum-heading" class="section-title">
+        9 phases from zero to <span class="accent">getting paid</span>
+      </h2>
+      <p class="section-subtitle">Updated every week as new tools and techniques drop. Here's what's inside right now.</p>
+    </div>
+    <div class="phases-grid reveal">
+      {phases.map(({ title, text }, i) => (
+        <div class="phase-card">
+          <div class="phase-number">Phase {String(i + 1).padStart(2, '0')}</div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+    <div class="phases-update reveal">
+      <strong>Updated weekly.</strong> &nbsp;This isn't a static course. It's a living resource backed by 25,000+ creators sharing
+      what works in real time. When a new tool drops or a platform changes its algorithm, the community is on it within hours.
+    </div>
+  </div>
+</section>

@@ -1,0 +1,162 @@
+---
+import { ANALYTICS } from '../config';
+---
+
+<div
+  class="cookie-banner"
+  id="cookie-banner"
+  role="dialog"
+  aria-label="Cookie consent"
+  aria-describedby="cookie-desc"
+  data-ga4={ANALYTICS.ga4}
+>
+  <div class="cookie-inner">
+    <p id="cookie-desc">
+      We use cookies to analyze site traffic and improve your experience. Essential cookies are always active. Analytics cookies
+      (Google Analytics) are only used with your consent. <a href="/privacy/">Read our Privacy Policy</a>
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn-accept" id="cookie-accept">
+        Accept all
+      </button>{' '}
+      <button class="cookie-btn cookie-btn-reject" id="cookie-reject">
+        Essential only
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+  const KEY = 'promptreel_cookie_consent';
+  const banner = document.getElementById('cookie-banner')!;
+  const w = window as unknown as { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+  function loadGA4() {
+    const id = banner.dataset.ga4!;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+    document.head.append(script);
+    w.dataLayer ??= [];
+    w.gtag = function () {
+      w.dataLayer.push(arguments);
+    };
+    w.gtag('js', new Date());
+    w.gtag('config', id, { anonymize_ip: true });
+  }
+  function choose(value: 'accepted' | 'rejected') {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch {}
+    banner.classList.remove('visible');
+    if (value === 'accepted') loadGA4();
+  }
+  let consent: string | null = null;
+  try {
+    consent = localStorage.getItem(KEY);
+  } catch {}
+  if (consent === null) setTimeout(() => banner.classList.add('visible'), 1000);
+  if (consent === 'accepted') loadGA4();
+  document.getElementById('cookie-accept')!.addEventListener('click', () => choose('accepted'));
+  document.getElementById('cookie-reject')!.addEventListener('click', () => choose('rejected'));
+  // Elements with data-ga-event report clicks once GA4 is allowed.
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest<HTMLElement>('[data-ga-event]');
+    if (el && w.gtag)
+      w.gtag('event', el.dataset.gaEvent, {
+        event_category: 'engagement',
+        event_label: el.dataset.gaLabel ?? '',
+        transport_type: 'beacon',
+      });
+  });
+</script>
+<style>
+  .cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #1a1a1a;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 16px 24px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cookie-banner.visible {
+    transform: translateY(0);
+  }
+  .cookie-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .cookie-inner p {
+    flex: 1;
+    min-width: 280px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #a0a0a0;
+    margin: 0;
+  }
+  .cookie-inner a {
+    color: #f97316;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cookie-inner a:hover {
+    color: #fb923c;
+  }
+  .cookie-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .cookie-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--sans, system-ui, sans-serif);
+    cursor: pointer;
+    border: none;
+    transition:
+      background 0.2s,
+      transform 0.1s;
+    white-space: nowrap;
+  }
+  .cookie-btn:active {
+    transform: scale(0.97);
+  }
+  .cookie-btn-accept {
+    background: #c2410c;
+    color: #fff;
+  }
+  .cookie-btn-accept:hover {
+    background: #ea580c;
+  }
+  .cookie-btn-reject {
+    background: #ffffff0f;
+    color: #a0a0a0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .cookie-btn-reject:hover {
+    background: #ffffff1a;
+    color: #fff;
+  }
+  @media (max-width: 600px) {
+    .cookie-inner {
+      flex-direction: column;
+      text-align: center;
+      gap: 16px;
+    }
+    .cookie-actions {
+      width: 100%;
+      justify-content: center;
+    }
+    .cookie-btn {
+      flex: 1;
+    }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="blog-lightbox" id="blog-lightbox" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
+  <button class="blog-lightbox-close" id="blog-lightbox-close" type="button" aria-label="Close image preview">
+    <Icon name="cross" size={28} stroke={2.5} />
+  </button>
+  <img class="blog-lightbox-img" id="blog-lightbox-img" alt="" />
+  <div class="blog-lightbox-caption" id="blog-lightbox-caption"></div>
+</div>
+<style is:global>
+  .blog-lightbox {
+    position: fixed;
+    inset: 0;
+    background: #172339f5;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 9999;
+    cursor: zoom-out;
+  }
+  .blog-lightbox.open {
+    display: flex;
+  }
+  .blog-lightbox-img {
+    max-width: 95vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px #0006;
+    cursor: default;
+  }
+  .blog-lightbox-caption {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translate(-50%);
+    max-width: 80vw;
+    color: #fff;
+    font-size: 0.9rem;
+    text-align: center;
+    background: #00000080;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .blog-lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fe8445;
+    color: #fff;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      background 0.15s ease;
+  }
+  .blog-lightbox-close:hover {
+    background: #f96;
+    transform: scale(1.08);
+  }
+  .blog-content img {
+    cursor: zoom-in;
+  }
+</style>

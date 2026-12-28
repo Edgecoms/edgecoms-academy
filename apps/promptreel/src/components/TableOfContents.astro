@@ -1,0 +1,107 @@
+---
+import type { MarkdownHeading } from 'astro';
+import Icon from './Icon.astro';
+interface Props {
+  headings: MarkdownHeading[];
+  variant: 'sidebar' | 'drawer';
+}
+const { headings, variant } = Astro.props;
+const sections: (MarkdownHeading & { children: MarkdownHeading[] })[] = [];
+for (const h of headings) {
+  if (h.depth === 2) sections.push({ ...h, children: [] });
+  else if (h.depth === 3) sections.at(-1)?.children.push(h);
+}
+---
+
+{variant === 'sidebar' ? (
+  <aside class="toc-sidebar" id="toc-sidebar" aria-label="Table of contents">
+    <nav class="toc-nav" id="toc-nav">
+      <h2 class="toc-title">On this page</h2>
+      <ul class="toc-list" role="list">
+        {sections.map((s, i) => (
+          <li class="toc-item toc-h2">
+            <div class="toc-item-row">
+              <a href={`#${s.slug}`} class="toc-link" data-toc-id={s.slug}>
+                {s.text}
+              </a>
+              {s.children.length > 0 && (
+                <button
+                  class="toc-expand"
+                  aria-expanded="false"
+                  aria-controls={`toc-sub-${i}`}
+                  aria-label={`Show subsections of ${s.text}`}
+                >
+                  <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="3 4 6 8 9 4" />
+                  </svg>
+                </button>
+              )}
+            </div>
+            {s.children.length > 0 && (
+              <ul class="toc-sublist" id={`toc-sub-${i}`} role="list">
+                {s.children.map((c) => (
+                  <li class="toc-item toc-h3">
+                    <a href={`#${c.slug}`} class="toc-link" data-toc-id={c.slug}>
+                      {c.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </aside>
+) : (
+  <>
+    <div class="toc-mobile-bar" id="toc-mobile-bar">
+      <button class="toc-mobile-trigger" id="toc-mobile-trigger" aria-expanded="false" aria-controls="toc-drawer">
+        {' '}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="toc-trigger-icon">
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>{' '}
+        <span>Jump to section</span>{' '}
+        <svg
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+          class="toc-trigger-chevron"
+        >
+          <polyline points="3 4 6 8 9 4"></polyline>
+        </svg>{' '}
+      </button>
+    </div>
+    <div class="toc-overlay" id="toc-overlay" aria-hidden="true"></div>
+    <div class="toc-drawer" id="toc-drawer" role="dialog" aria-label="Table of contents" aria-modal="true">
+      <div class="toc-drawer-header">
+        <h2 class="toc-title">On this page</h2>
+        <button class="toc-close" id="toc-close" aria-label="Close table of contents">
+          <Icon name="cross" />
+        </button>
+      </div>
+      <ul class="toc-drawer-list" role="list">
+        {sections.map((s) => (
+          <li class="toc-drawer-item toc-h2">
+            <a href={`#${s.slug}`} class="toc-drawer-link" data-toc-id={s.slug}>
+              {s.text}
+            </a>
+            {s.children.length > 0 && (
+              <ul class="toc-drawer-sublist" role="list">
+                {s.children.map((c) => (
+                  <li class="toc-drawer-item toc-h3">
+                    <a href={`#${c.slug}`} class="toc-drawer-link" data-toc-id={c.slug}>
+                      {c.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </>
+)}

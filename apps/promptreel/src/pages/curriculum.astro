@@ -1,0 +1,59 @@
+---
+import Curriculum from '../components/sections/Curriculum.astro';
+import PageIntro from '../components/sections/PageIntro.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { absolute } from '../lib/content';
+import { breadcrumbs, course, website } from '../lib/schema';
+const path = '/curriculum/';
+const schema = [
+  {
+    '@type': 'WebPage',
+    name: 'Promptreel Bootcamp Curriculum — 9 Phases',
+    description:
+      'The complete 9-phase Promptreel Bootcamp curriculum: from tool foundations through AI image generation, video creation, audio, character consistency, ads, social content, filmmaking, and production automation.',
+    url: absolute(path),
+    isPartOf: website,
+  },
+  course(
+    'Promptreel Bootcamp — 9-Phase Curriculum',
+    'A structured 9-phase curriculum that takes complete beginners from zero AI experience to producing paid AI image and video work. Covers tool foundations, AI images, AI video generation, sound and editing, character consistency, AI video ads, social content, AI filmmaking, and cloning/automation. Updated weekly inside the community.',
+    path,
+  ),
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Curriculum', path },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Promptreel Bootcamp Curriculum — 9 Phases from Beginner to Earning"
+  description="The complete 9-phase Promptreel Bootcamp curriculum, updated weekly — from tool foundations to AI filmmaking and production automation."
+  schema={schema}
+>
+  <PageIntro eyebrow="Curriculum" title="9 phases from absolute beginner to getting paid for AI video">
+    Promptreel Bootcamp's curriculum is structured around the actual sequence a creator follows to go from never having generated an
+    AI image to publishing AI video work that earns real money. Updated weekly as new tools and models ship, the 9-phase framework
+    below is what 25,000+ members work through together inside the community.
+  </PageIntro>
+  <Curriculum />
+  <section class="topic-cta-section">
+    <div class="container">
+      <p class="topic-cta-line">
+        Each phase is taught with hands-on assignments, prompts members have already tested, and daily community feedback. Phases
+        ship inside{' '}
+        <a
+          href={SITE.joinUrl}
+          target="_blank"
+          rel="noopener"
+          data-ga-event="join_click"
+          data-ga-label="Curriculum Page CTA"
+        >
+          Promptreel Bootcamp
+        </a>{' '}
+        for $9/month.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

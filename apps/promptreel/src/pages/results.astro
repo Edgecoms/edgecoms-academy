@@ -1,0 +1,36 @@
+---
+import PageIntro from '../components/sections/PageIntro.astro';
+import Results from '../components/sections/Results.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { absolute } from '../lib/content';
+import { breadcrumbs, website } from '../lib/schema';
+const path = '/results/';
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Promptreel Bootcamp Member Results',
+    description:
+      "Real AI images and videos created by Promptreel Bootcamp members. Tools, prompts, and outputs from the world's largest paid AI video and image community.",
+    url: absolute(path),
+    isPartOf: website,
+  },
+  breadcrumbs([
+    { name: 'Home', path: '/' },
+    { name: 'Results', path },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Promptreel Bootcamp Results — Real Member Outputs"
+  description="Real images, videos, and member testimonials from inside Promptreel Bootcamp. The actual output you get when 25,000+ creators push each other to ship."
+  schema={schema}
+>
+  <PageIntro eyebrow="Results" title="What members actually create">
+    These are real images and videos made by real Promptreel Bootcamp members — generated with the tools the curriculum teaches and
+    refined inside the community feedback loop. No stock footage, no cherry-picked vendor demos.
+  </PageIntro>
+  <Results />
+  <Testimonials />
+</BaseLayout>

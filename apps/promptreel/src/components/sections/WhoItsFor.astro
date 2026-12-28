@@ -1,0 +1,56 @@
+---
+const cards = [
+  {
+    title: 'Content Creators',
+    text: 'You make content for TikTok, YouTube Shorts, or Reels and you want to produce better stuff faster using AI video tools like Kling, Runway, and Pika.',
+  },
+  {
+    title: 'Freelancers & Agencies',
+    text: 'You want to offer AI video as a service — ad creatives, UGC-style content, product videos, social media assets. Real services for real clients.',
+  },
+  {
+    title: 'Marketers & Founders',
+    text: 'You need high-converting video ads and social content for your brand — without hiring an expensive video team or learning complicated editing software.',
+  },
+  {
+    title: 'Side Hustlers',
+    text: 'You want to build an income stream with AI. Faceless video channels, templates, creative assets, video ads. Something that pays while you sleep.',
+  },
+  {
+    title: 'AI Art Enthusiasts',
+    text: 'You already play with Midjourney, DALL-E, or Stable Diffusion for images and want to take the next step into AI video — image-to-video, character consistency, motion.',
+  },
+  {
+    title: 'Complete Beginners',
+    text: "You've seen AI videos blowing up online and you want in. You just don't know where to start. This community takes you from zero to your first AI video today.",
+  },
+];
+---
+
+<section id="who" class="dark-section" aria-labelledby="who-heading">
+  <div class="container">
+    <div class="who-intro reveal">
+      <div class="label">Who This Is For</div>
+      <h2 id="who-heading" class="section-title">
+        You don't need experience.
+        <br />
+        You need the <span class="accent">right room.</span>
+      </h2>
+      <p class="section-subtitle">
+        It doesn't matter if you've never opened an AI tool or you've been experimenting for months. If you want to create AI
+        images and videos that look professional — and eventually get paid for it — this is where you start.
+      </p>
+    </div>
+    <div class="neon-border neon-border-dark reveal">
+      <div class="who-grid">
+        {cards.map(({ title, text }, i) => (
+          <div class="who-card">
+            <div class="who-number">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

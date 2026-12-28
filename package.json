@@ -33,6 +33,7 @@
     "test": "turbo run test",
     "check-types": "turbo run check-types",
     "dev:web": "turbo run dev -F web --",
+    "dev:promptreel": "turbo run dev -F promptreel --",
     "db:push": "turbo run db:push -F @edgecoms-academy/db --",
     "db:studio": "turbo run db:studio -F @edgecoms-academy/db --",
     "db:generate": "turbo run db:generate -F @edgecoms-academy/db --",

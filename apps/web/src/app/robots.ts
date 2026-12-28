@@ -8,6 +8,10 @@ export default function robots(): MetadataRoute.Robots {
 			disallow: ["/api/", "/academy/access"],
 			userAgent: "*",
 		},
-		sitemap: `${env.NEXT_PUBLIC_APP_URL}/sitemap.xml`,
+		sitemap: [
+			`${env.NEXT_PUBLIC_APP_URL}/sitemap.xml`,
+			`${env.NEXT_PUBLIC_APP_URL}/promptreel/sitemap.xml`,
+			`${env.NEXT_PUBLIC_APP_URL}/promptreel/sitemap-video.xml`,
+		],
 	};
 }

@@ -1,0 +1,42 @@
+---
+const steps = [
+  {
+    title: 'Learn',
+    text: 'Follow a structured curriculum that covers everything from AI image generation with Midjourney, DALL-E, and Stable Diffusion to text-to-video and image-to-video with Kling AI, Runway, and Pika. Copy-paste prompts, proven workflows, step-by-step tutorials. No guesswork.',
+  },
+  {
+    title: 'Practice & Get Feedback',
+    text: 'Post your work inside the community and get honest, helpful feedback from 25,000+ creators. Every single day. Not in a week. Not from a bot. From real people who are in the trenches making AI videos alongside you. This is what makes the difference between watching tutorials alone and actually getting good.',
+  },
+  {
+    title: 'Earn',
+    text: 'Once your skills are there, you start getting paid. Make money directly through our Opportunity Hub from other members and brands, or build your own thing on the outside. Land freelance clients, build faceless YouTube channels, create UGC-style videos for brands, sell templates and creative assets. Both paths work.',
+  },
+];
+---
+
+<section id="steps" aria-labelledby="steps-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="label">Promptreel 3 Step System</div>
+      <h2 id="steps-heading" class="section-title">
+        Learn. Practice. <span class="accent">Earn.</span>
+      </h2>
+      <p class="section-subtitle">
+        This isn't a course you watch and forget. It's a community where you learn by doing, get better with real feedback, and
+        start making money once you're ready.
+      </p>
+    </div>
+    <div class="steps-grid">
+      {steps.map(({ title, text }, i) => (
+        <div class="step-card reveal">
+          <div class="step-number">{String(i + 1).padStart(2, '0')}</div>
+          <div class="step-content">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

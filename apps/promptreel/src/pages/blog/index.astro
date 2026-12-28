@@ -1,0 +1,48 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/blog.css';
+import { absolute, articleUrl, getPosts } from '../../lib/content';
+import { publisher } from '../../lib/schema';
+const posts = await getPosts();
+const schema = [
+  {
+    '@type': 'Blog',
+    '@id': absolute('/blog/#blog'),
+    url: absolute('/blog/'),
+    name: 'Promptreel Bootcamp Blog',
+    description:
+      "Tutorials, guides, and tool reviews on AI video and image generation, prompting, character consistency, monetisation, and the latest model releases — from the world's largest paid AI video community.",
+    publisher: { ...publisher, url: absolute('/') },
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.data.title,
+      url: absolute(articleUrl(p)),
+      datePublished: p.data.date.toISOString(),
+      image: absolute(p.data.cover),
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Blog — Promptreel Bootcamp"
+  description="Learn AI video creation, image generation, and monetization. Tutorials, guides, and tips from the world's largest AI video community."
+  schema={schema}
+>
+  <section class="blog-listing">
+    <div class="container">
+      <header class="blog-listing-header">
+        <div class="label">Blog</div>
+        <h1 class="section-title">
+          AI Video <span class="accent">Guides &amp; Tutorials</span>
+        </h1>
+        <p class="section-subtitle">
+          Learn the latest AI video creation techniques, tools, and monetization strategies from our community of 25,000+
+          creators.
+        </p>
+      </header>
+      <ArticleList posts={posts} />
+    </div>
+  </section>
+</BaseLayout>

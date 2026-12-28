@@ -1,0 +1,26 @@
+---
+const videos = [1, 6, 8, 2, 3, 7, 4, 5];
+---
+
+<section id="results" class="results-section" aria-labelledby="results-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="label">Member Results</div>
+      <h2 id="results-heading" class="section-title">
+        See what our members are <span class="accent">creating</span>
+      </h2>
+      <p class="section-subtitle">
+        Real images and videos made by real community members. These are the results you get when 25,000+ creators push each other
+        every single day.
+      </p>
+    </div>
+    <div class="results-gallery reveal">
+      {videos.map((n) => (
+        <div class="gallery-item">
+          <span class="gallery-badge video">Video</span>
+          <video src={`/media/video${n}.mp4`} poster={`/media/thumb${n}.webp`} autoplay muted loop playsinline />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

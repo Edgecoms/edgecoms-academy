@@ -1,0 +1,24 @@
+---
+import { SITE } from '../config';
+import Icon from './Icon.astro';
+interface Props {
+  label?: string;
+  event: string;
+  style?: string;
+  iconSize?: number;
+}
+const { label = 'Join Promptreel Bootcamp', event, style, iconSize } = Astro.props;
+---
+
+<a
+  href={SITE.joinUrl}
+  class="btn-primary"
+  target="_blank"
+  rel="noopener"
+  style={style}
+  data-ga-event="join_click"
+  data-ga-label={event}
+>
+  {label}
+  <Icon name="arrow" size={iconSize} />
+</a>

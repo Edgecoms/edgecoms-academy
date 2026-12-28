@@ -1,0 +1,25 @@
+---
+import { breadcrumbs, type Crumb } from '../lib/schema';
+import JsonLd from './JsonLd.astro';
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    {crumbs.map(({ name, path }, i) => (
+      <li>
+        {i < crumbs.length - 1 ? (
+          <>
+            <a href={path}>{name}</a> <span aria-hidden="true">/</span>
+          </>
+        ) : (
+          <span aria-current="page">{name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+<JsonLd schema={breadcrumbs(crumbs)} />

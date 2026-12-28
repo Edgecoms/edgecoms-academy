@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/opportunity-hub/*.webp', { eager: true });
+const shots = Object.entries(images)
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+  .map(([, image]) => image.default);
+---
+
+<section class="hub-section" aria-labelledby="hub-heading">
+  <div class="container">
+    <div class="reveal">
+      <div class="label" style="justify-content:center">
+        The Opportunity Hub
+      </div>
+      <h2 id="hub-heading" class="section-title" style="text-align:center">
+        Get paid <span class="accent">directly</span> from the community
+      </h2>
+    </div>
+    <p class="hub-desc reveal">
+      Earn directly from the community by participating in challenges or working on real opportunities posted in the Opportunity
+      Hub. From brand deals to freelance gigs to creative contests — the work comes to you.{' '}
+      <strong>
+        And we're actively working on 10X-ing the opportunities inside so you never have to leave the community looking for work
+        again.
+      </strong>
+    </p>
+    <div class="hub-gallery reveal">
+      {shots.map((shot, i) => (
+        <div class="hub-item">
+          <Image src={shot} alt={`Opportunity Hub screenshot ${i + 1}`} width={400} />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

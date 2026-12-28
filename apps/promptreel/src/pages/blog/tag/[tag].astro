@@ -1,0 +1,62 @@
+---
+import ArticleList from '../../../components/ArticleList.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { CATEGORIES } from '../../../config';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import '../../../styles/blog.css';
+import { absolute, articleUrl, getPosts } from '../../../lib/content';
+import { organization, website } from '../../../lib/schema';
+export function getStaticPaths() {
+  return CATEGORIES.map(({ slug, name }) => ({ params: { tag: slug }, props: { name } }));
+}
+const { name } = Astro.props;
+const { tag } = Astro.params;
+const path = `/blog/tag/${tag}/`;
+const posts = (await getPosts()).filter((p) => p.data.category === name);
+const title = `${name} — Promptreel Bootcamp Blog`;
+const description = `Browse articles about ${name} on Promptreel Bootcamp. Tutorials, guides, and tips from the world's largest AI video community.`;
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': absolute(`${path}#webpage`),
+    url: absolute(path),
+    name: title,
+    description,
+    isPartOf: website,
+    about: organization,
+    mainEntity: {
+      '@type': 'ItemList',
+      name: `${name} articles`,
+      numberOfItems: posts.length,
+      itemListElement: posts.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: absolute(articleUrl(p)),
+        name: p.data.title,
+      })),
+    },
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="blog-listing">
+    <div class="container">
+      <Breadcrumbs
+        crumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog/' },
+          { name, path },
+        ]}
+      />
+      <header class="blog-listing-header">
+        <div class="label">Blog</div>
+        <h1 class="section-title">
+          <span class="accent">{name}</span>
+        </h1>
+        <p class="section-subtitle">{posts.length} articles in this category.</p>
+      </header>
+      <ArticleList posts={posts} active={tag} />
+    </div>
+  </section>
+</BaseLayout>

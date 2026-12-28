@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import ProofBar from '../components/sections/ProofBar.astro';
+import Community from '../components/sections/Community.astro';
+import WhoItsFor from '../components/sections/WhoItsFor.astro';
+import MidCta from '../components/sections/MidCta.astro';
+import Steps from '../components/sections/Steps.astro';
+import Transformation from '../components/sections/Transformation.astro';
+import Curriculum from '../components/sections/Curriculum.astro';
+import Results from '../components/sections/Results.astro';
+import OpportunityHub from '../components/sections/OpportunityHub.astro';
+import LatestGuides from '../components/sections/LatestGuides.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Pricing from '../components/sections/Pricing.astro';
+import Faq from '../components/sections/Faq.astro';
+import { SITE } from '../config';
+import { faqs } from '../data/faqs';
+import { absolute } from '../lib/content';
+import { course, faqPage, organization } from '../lib/schema';
+import '../styles/blog.css';
+const schema = [
+  course(
+    SITE.name,
+    "The world's largest paid AI image and video community. Learn AI image generation, video creation, editing, and monetization through a structured 9-phase curriculum.",
+    '/',
+  ),
+  {
+    ...organization,
+    logo: { '@type': 'ImageObject', url: absolute(SITE.logo), width: 200, height: 200 },
+    description:
+      "The world's largest paid AI image and video community. Learn to create AI images and videos, get daily feedback, and start earning.",
+    foundingDate: '2025-10-13',
+  },
+  faqPage(faqs),
+];
+---
+
+<BaseLayout
+  title="Promptreel Bootcamp — Learn. Practice. Earn."
+  description="Join 25,000+ creators learning AI video & image creation. Learn, practice, get feedback daily, and start earning."
+  schema={schema}
+>
+  <Hero />
+  <div class="divider"></div>
+  <ProofBar />
+  <Community />
+  <WhoItsFor />
+  <MidCta lead="Join for just" />
+  <Steps />
+  <div class="divider"></div>
+  <Transformation />
+  <Curriculum />
+  <Results />
+  <OpportunityHub />
+  <MidCta lead="Start creating for just" />
+  <LatestGuides />
+  <Testimonials />
+  <Pricing />
+  <div class="divider"></div>
+  <Faq />
+</BaseLayout>

@@ -5,9 +5,28 @@
       "root": "apps/web",
       "framework": "nextjs",
       "installCommand": "cd ../.. && bun install"
+    },
+    "promptreel": {
+      "root": "apps/promptreel",
+      "framework": "astro",
+      "installCommand": "cd ../.. && bun install",
+      "outputDirectory": "dist"
     }
   },
+  "redirects": [
+    {
+      "source": "/promptreel",
+      "destination": "/promptreel/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/promptreel/(.*)",
+      "destination": {
+        "service": "promptreel"
+      }
+    },
     {
       "source": "/(.*)",
       "destination": {

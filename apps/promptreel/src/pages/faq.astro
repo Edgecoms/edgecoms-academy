@@ -1,0 +1,26 @@
+---
+import Faq from '../components/sections/Faq.astro';
+import PageIntro from '../components/sections/PageIntro.astro';
+import { faqs } from '../data/faqs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbs, faqPage } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Promptreel Bootcamp FAQ — Pricing, Curriculum, Tools, and How It Works"
+  description="Common questions answered: how much Promptreel Bootcamp costs, what tools you learn, how monetization works, and what is included in the 25,000+ member community."
+  schema={[
+    faqPage(faqs),
+    breadcrumbs([
+      { name: 'Home', path: '/' },
+      { name: 'FAQ', path: '/faq/' },
+    ]),
+  ]}
+>
+  <PageIntro eyebrow="FAQ" title="Frequently asked questions">
+    The most common questions about Promptreel Bootcamp — what tools you learn, how monetization works, what is inside the
+    curriculum, and how the community operates day-to-day. If something is not answered here, the community answers
+    questions in minutes.
+  </PageIntro>
+  <Faq />
+</BaseLayout>
